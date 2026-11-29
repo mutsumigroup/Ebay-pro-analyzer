@@ -601,11 +601,21 @@ button,[onclick],label,.mode-btn,.archive-btn,.crew-card,.dlc-btn,.upload-box,.r
       <div class="version-header" onclick="toggleVersion()">
         <div class="version-header-left">
           <span class="version-title">&#128221; バージョン履歴</span>
-          <span class="version-current">v4.57</span>
+          <span class="version-current">v4.58</span>
         </div>
         <span class="version-arrow" id="versionArrow">&#9660;</span>
       </div>
       <div class="version-body" id="versionBody">
+        <div class="version-item">
+          <div class="version-item-header">
+            <span class="ver-num">v4.58</span>
+            <span class="ver-date">2026/11/29</span>
+            <span class="ver-tag fix">Fix</span>
+          </div>
+          <ul class="ver-changes">
+            <li>領収書添付モードで「バウチャーに貼り付け」「ページ結合」のどちらかを選ぶと、自動で署名済み一覧に保存されるように（保存ボタンを押し忘れても大丈夫。元のPDFは自動でゴミ箱へ）</li>
+          </ul>
+        </div>
         <div class="version-item">
           <div class="version-item-header">
             <span class="ver-num">v4.57</span>
@@ -2375,6 +2385,8 @@ function _raFinish(out, raFilename){
   txt.textContent='ダウンロード完了 ✓';
   btn.className='ra-dl-btn ready';
   setTimeout(()=>{ txt.textContent='領収書を添付してダウンロード'; },3000);
+  // 「貼り付け」「ページ結合」のどちらを選んでも、そのまま署名済み一覧に自動保存する
+  saveReceiptAttachToArchive();
 }
 
 /* ── RAモード：埋め込み（既存ロジック） ── */
